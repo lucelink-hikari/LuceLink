@@ -2,22 +2,23 @@
 
 **バージョン 3.0**
 
-2026年11月22日のモデル一覧を基に、11月26日のメンテナンス差分を反映しています。ご自身のアカウントで利用できるモデルは、各AIサービスに接続したときの一覧で確認してください。
+2026年11月22日のモデル一覧を基に、11月26日のメンテナンスと11月29日の提供終了・自動転送に伴う候補の整理を反映しています。ご自身のアカウントで利用できるモデルは、各AIサービスに接続したときの一覧で確認してください。
 
 | 接続先 | アプリに定義されたID・系列 | 通常欄の候補 | 一覧を取得できないときの代替候補（うち通常欄） |
 | --- | --- | --- | --- |
 | OpenAI公式 | 20 | 11 | 20（11） |
-| Anthropic公式 | 15 | 7 | 15（7） |
-| Google公式 | 15 | 10 | 15（10） |
+| Anthropic公式 | 15 | 7 | 14（7） |
+| Google公式 | 15 | 10 | 13（10） |
 | xAI公式 | 5 | 4 | 5（4） |
 | OpenRouter | 67 | 32 | 23（23） |
 
-コードに記載された接続先とモデルID・系列の組み合わせ、**計122件**を掲載します。内訳は代替定義78件、代替定義のない通常・Worker候補9件、通常・代替候補に含まれない並び順の定義17件、上限表だけの定義18件です。同じモデルも公式APIとOpenRouterで別に数えます。対象はUI・Workerの候補表と並び順、および出力上限表です。提供元から動的に取得する全モデルの件数は未確認です。
+コードに記載された接続先とモデルID・系列の組み合わせ、**計122件**を掲載します。内訳は代替定義78件（候補に出さない3件を含む）、代替定義のない通常・Worker候補9件、通常・代替候補に含まれない並び順の定義17件、上限表だけの定義18件です。同じモデルも公式APIとOpenRouterで別に数えます。対象はUI・Workerの候補表と並び順、および出力上限表です。提供元から動的に取得する全モデルの件数は未確認です。
 
 ## 表の読み方
 
 - **通常欄**はアプリ画面に通常表示する候補、**Worker**はWorkerが通常取得する候補です。両方で候補となっていても、提供元の一覧・フィルター・シリーズの重複整理により表示は変わります。APIの返却IDが日付付きの場合は、該当系列として扱われる場合があります。
 - **代替**は、サービスから一覧を取得できず、保存済みの一覧も利用できない場合に使う候補です。通常欄では通常候補の条件も適用されます。**並び順**と**上限表のみ**は候補としての表示や提供を保証しません。
+- **保存済みのみ**は、新規選択や一覧取得時の代替候補に出ないモデルです。現在の割り当ては残り、LuceLinkが別のモデルへ自動変更することはありません。
 - **送信上限**はLuceLinkがリクエストに使用する上限です。上限表に一致しないIDには6,000を使用します。この表はソースコードとの照合に基づくものです。サービスの最大出力、料金、コンテキスト長を実際の通信で測定したものではありません。
 
 ## OpenAI公式
@@ -62,7 +63,7 @@
 | `claude-sonnet-4-6` | Claude Sonnet 4.6 | Worker／代替 | 128,000 |
 | `claude-opus-4-6` | Claude Opus 4.6 | Worker／代替 | 128,000 |
 | `claude-fable-5` | Claude Fable 5 | 代替 | 128,000 |
-| `claude-sonnet-4-5` | Claude Sonnet 4.5 | 代替 | 64,000 |
+| `claude-sonnet-4-5` | Claude Sonnet 4.5 | 保存済みのみ | 64,000 |
 | `claude-opus-4-5` | Claude Opus 4.5 | 代替 | 64,000 |
 
 ## Google公式
@@ -81,8 +82,8 @@
 | `gemini-3.1-flash-lite` | Gemini 3.1 Flash Lite | 通常欄／Worker／代替 | 65,536 |
 | `gemini-3.1-pro-preview` | Gemini 3.1 Pro Preview | 代替 | 65,536 |
 | `gemini-3-flash-preview` | Gemini 3 Flash Preview | 代替 | 65,536 |
-| `gemini-2.5-pro` | Gemini 2.5 Pro | 代替 | 65,536 |
-| `gemini-2.5-flash` | Gemini 2.5 Flash | 代替 | 65,536 |
+| `gemini-2.5-pro` | Gemini 2.5 Pro | 保存済みのみ | 65,536 |
+| `gemini-2.5-flash` | Gemini 2.5 Flash | 保存済みのみ | 65,536 |
 | `gemini-2.5-flash-lite` | Gemini 2.5 Flash Lite | 代替 | 65,536 |
 
 ## xAI公式
@@ -142,8 +143,8 @@
 | `google/gemini-3.1-flash-lite` | — | 並び順 | 65,536 |
 | `google/gemini-3.1-pro-preview` | — | 並び順 | 65,536 |
 | `google/gemini-3-flash-preview` | — | 並び順 | 65,536 |
-| `google/gemini-2.5-pro` | — | 並び順 | 65,536 |
-| `google/gemini-2.5-flash` | — | 並び順 | 65,535 |
+| `google/gemini-2.5-pro` | — | 保存済みのみ | 65,536 |
+| `google/gemini-2.5-flash` | — | 保存済みのみ | 65,535 |
 | `google/gemini-2.5-flash-lite` | — | 並び順 | 65,535 |
 | `x-ai/grok-4.3` | — | 並び順 | 6,000（既定上限） |
 | `x-ai/grok-4.20` | — | 並び順 | 6,000（既定上限） |
@@ -176,6 +177,12 @@
 
 参照先は [OpenAI](https://developers.openai.com/api/docs/deprecations)、[Anthropic](https://platform.claude.com/docs/en/about-claude/model-deprecations)、[Google](https://ai.google.dev/gemini-api/docs/deprecations)、[xAI](https://docs.x.ai/developers/migration/may-15-retirement)、[OpenRouter公開カタログ](https://openrouter.ai/api/v1/models) です。
 
+## 11月29日に確認した接続先ごとの変更
+
+- **Anthropic公式**のClaude Sonnet 4.5は11月30日に提供終了予定です。日付付きの `claude-sonnet-4-5-20250929` と日付なしの `claude-sonnet-4-5` が対象です。OpenRouter版は公開カタログで終了の告知を確認できていないため、検索で選べる状態を維持します。 [Anthropicの告知](https://platform.claude.com/docs/en/about-claude/model-deprecations#2026-09-30-claude-sonnet-45-model) · [OpenRouterのClaude Sonnet 4.5](https://openrouter.ai/anthropic/claude-sonnet-4.5)
+- **Google公式**では12月1日から、Gemini 2.5 Pro宛てのリクエストはGemini 3.8 Flash、Gemini 2.5 Flash宛てはGemini 3.5 Flash-LiteへGoogle側で自動転送され、転送先の料金が適用されます。Gemini 2.5 Flash-Liteは引き続き利用候補です。 [Googleの提供終了・転送の案内](https://ai.google.dev/gemini-api/docs/deprecations)
+- **OpenRouter**ではGemini 2.5 ProとGemini 2.5 Flashが12月1日に提供終了予定です。新規選択・検索の候補から外しました。Gemini 2.5 Flash-Liteは従来どおり検索できます。 [Gemini 2.5 Pro](https://openrouter.ai/google/gemini-2.5-pro) · [Gemini 2.5 Flash](https://openrouter.ai/google/gemini-2.5-flash) · [Gemini 2.5 Flash-Lite](https://openrouter.ai/google/gemini-2.5-flash-lite)
+
 ## 通常チャットの画像入力・Temperature
 
 - ChatGPT Latestは両経路で画像入力に対応し、出力上限は128,000トークンです。OpenAI公式ではTemperatureを指定せず、OpenRouterでは対応パラメーターに沿って扱います。確認時のOpenRouterカタログにTemperatureは含まれていません。
@@ -186,7 +193,7 @@
 
 ## Atelierの画像生成モデル
 
-画像生成モデルはOpenRouterの画像用カタログから `/api/atelier/models` で取得します。固定モデル一覧・代替候補の定義はありません。画像出力に対応し、SVG専用ではない候補を対象にします。参考画像の条件は取得情報から判定し、現行画面で扱う参考画像は最大1枚です。2枚以上が必須のモデルは候補から外します。通常チャットの画像入力とは別機能です。現在の全モデル、価格、参考画像付き生成は未確認です。
+OpenAI公式・Google公式・xAI公式では、キーで取得した一覧のうち、アトリエで生成・編集に対応する画像モデルを選べます。OpenRouterの画像生成モデルは画像用カタログから `/api/atelier/models` で取得します。OpenRouterには固定の画像モデル一覧はありません。画像出力に対応し、SVG専用ではない候補を対象にします。参考画像の条件は取得情報から判定し、現行画面で扱う参考画像は最大1枚です。2枚以上が必須のモデルは候補から外します。通常チャットの画像入力とは別機能です。作者のiPhoneで、OpenAI公式から `gpt-image-2.5-sunburst` を取得できることと、参考画像1枚とおえかきさんを併用して画像を生成できることを確認しました。Google公式とxAI公式は、キー未登録時の案内を確認しました。両社の実APIでの画像生成は未検証です。アカウントによって選べるモデルは異なります。
 
 ## 確認元
 
