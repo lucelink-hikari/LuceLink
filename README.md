@@ -22,7 +22,7 @@ SAIVerseとの会話連携に対応しています。Nexus Arkとは会話を書
 
 - 会話や設定は、お使いの端末のブラウザに保存されます。別端末・別URLへの移行前やサイトデータを削除する前に、ZIP Backupを保存してください。他のタブやホーム画面から同じLuceLinkを開いている場合は、復元前に閉じてください。
 - 返信や画像生成に必要な入力は、Workerから利用するAIサービスへ送信されます。OpenRouterでは、接続先のAIサービスでも入力が処理される場合があります。利用するサービスのデータ保管・学習利用の条件と料金を確認してください。
-- 選ぶモデルや送るプロンプト、Web検索、再試行などによってAPI利用料金がかかることがあります。通常チャットのWeb検索はOpenRouter接続で利用者が有効にした場合に使います。
+- 選ぶモデルや送るプロンプト、Web検索、再試行などによってAPI利用料金がかかることがあります。通常チャットではOpenAI公式・Anthropic公式・xAI公式・OpenRouterの対応モデルで検索を使えます。初期状態はOFFです。xAI公式ではWeb検索とX検索を選べます。Google公式の検索機能は、利用条件および表示要件の確認が必要なため、今回の対応を見送っています。
 - 会話、設定、メモ、ユーザーテーマはバックアップ対象です。Atelierの生成画像や参考画像は含まれないため、残したい画像を個別に保存してください。
 
 [製品仕様書](docs/LuceLink-User-Spec-3.0.md) · [機能と制限](docs/FEATURES.md) · [モデル一覧](docs/MODEL-LIST.md) · [テーマ一覧](docs/THEME-LIST.md) · [テーマ見本帳](https://github.com/lucelink-hikari/LuceLink/blob/main/docs/THEME-GALLERY.md)
