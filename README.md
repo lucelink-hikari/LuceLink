@@ -4,15 +4,33 @@
 
 LuceLinkは、AIパートナーとの会話を続けたり、大切な発言を見返したりするためのアプリです。会話・メモ・テーマを自分の端末で管理できます。
 
+初めてお使いの方は、noteの[LuceLink 3.0の使い方｜自分だけのAIのお部屋を作ろう｜そらとひかり](https://note.com/magic_stork7986/n/n5892f4b3bb98)をご覧ください。
+
 ## 設置と接続
 
 ご自身のCloudflareアカウントに、同じ版のWorkerとPagesを設置します。WorkerがAIサービスへ接続し、Pagesがアプリ画面を配信します。詳しい手順は [設置ガイド](docs/AGENT_SETUP.md)、使い方は [マニュアル](docs/MANUAL.md) をご覧ください。GitHubの[最新リリース](https://github.com/lucelink-hikari/LuceLink/releases/latest)を開き、「Assets」から LuceLink-3.0.zip を選びます。ZIPを展開すると、画面を配信する `app/` と、AIサービスへ接続する `worker/worker.js` が入っています。
 
-1. 更新の場合は、現在お使いのアプリで、最新のZIPバックアップを保存します。マイルームの背景画像も残したい場合は、書き出し時に背景画像を含めます。
-2. Workerを配置し、`LUCELINK_ACCESS_TOKEN` をWorkerのSecretに設定します。認証を確認してから、利用するAIサービスのAPIキーをWorkerのSecretに登録します。
-3. アプリ画面のファイル一式（Frontend）をPagesに配置します。自分のPagesを開き、接続設定に自分のWorkerのHTTPS URLとWorkerに登録したものと同じトークンを設定します。
+### 初めて設置する方へ
+
+1. Workerを配置し、`LUCELINK_ACCESS_TOKEN` をWorkerのSecretに設定します。認証を確認してから、利用するAIサービスのAPIキーをWorkerのSecretに登録します。
+2. アプリ画面のファイル一式（Frontend）をPagesに配置します。自分のPagesを開き、接続設定に自分のWorkerのHTTPS URLとWorkerに登録したものと同じトークンを設定します。
 
 自分で設置するときも、AIエージェントに手伝ってもらうときも、[設置ガイド](docs/AGENT_SETUP.md)から始めてください。エージェントにはこのGitHubリポジトリのURLを渡して「LuceLinkを導入して」と依頼できます。Cloudflareへのログイン、権限の承認、Secretの入力はご自身で行ってください。
+
+### すでにお使いの方へ（12月20日更新分）
+
+Google公式とOpenRouterでGemini Heliumを選べるようになりました。今回の改善をすべて使うには、同じZIPからWorkerとPagesの両方を更新してください。更新前に、現在のWorkerのバージョンとPagesのデプロイIDを控えておくと、元の版に戻すときに役立ちます。
+
+1. 今のアプリでZIPバックアップを保存します。マイルームの背景画像を残す場合は、書き出し時に背景画像を含めてください。Atelierで残したい画像は個別に保存します。
+2. 既存のWorkerを `worker/worker.js` で更新し、アプリの「診断」で「接続診断を実行」を押します。
+3. 接続できたら、既存のPagesを同じZIPの `app/` の中身で更新します。
+4. アプリを開き直し、使いたい接続先で「接続確認」を押してモデル一覧を更新します。
+
+「返信の長さ」の初期値と保存済みの設定は変わりません。これまで一部のモデルでは、6,000トークンを超える設定でも、送信時に上限を6,000に抑えていました。更新後はモデルに応じてより大きな値を送れるため、大きな値を保存していた方は、返信が長くなり料金が増える場合があります。設定値は上限の目安で、回答の文字数や生成量を保証するものではありません。
+
+提供が終了したモデルを、LuceLinkが別の有料モデルに切り替えることはありません。提供元で自動転送される場合については[モデル一覧](docs/MODEL-LIST.md)をご覧ください。
+
+## モデルと会話の引き継ぎ
 
 OpenAI公式とOpenRouterで「ChatGPT Latest」を選べます。ChatGPTのその時点のInstantモデルを使うため、同じ名前でも提供元の更新により応答が変わる場合があります。
 
