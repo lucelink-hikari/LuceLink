@@ -4,8 +4,6 @@
 
 LuceLinkは、AIパートナーとの会話を続けたり、大切な発言を見返したりするためのアプリです。会話・メモ・テーマを自分の端末で管理できます。
 
-初めてお使いの方は、noteの[LuceLink 3.0の使い方｜自分だけのAIのお部屋を作ろう｜そらとひかり](https://note.com/magic_stork7986/n/n5892f4b3bb98)をご覧ください。
-
 ## 設置と接続
 
 ご自身のCloudflareアカウントに、同じ版のWorkerとPagesを設置します。WorkerがAIサービスへ接続し、Pagesがアプリ画面を配信します。詳しい手順は [設置ガイド](docs/AGENT_SETUP.md)、使い方は [マニュアル](docs/MANUAL.md) をご覧ください。GitHubの[最新リリース](https://github.com/lucelink-hikari/LuceLink/releases/latest)を開き、「Assets」から LuceLink-3.0.zip を選びます。ZIPを展開すると、画面を配信する `app/` と、AIサービスへ接続する `worker/worker.js` が入っています。
